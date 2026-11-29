@@ -13,7 +13,7 @@ Pages publishes only `public/`. Everything else in the repo is private. Never ad
 - Every page carries a source capture snippet before `</head>` that stores the visitor's first referrer, landing page and UTM tags in `sessionStorage.mqFrom`; the form sends it with the enquiry. New pages need it too.
 
 ## When adding or changing a page
-- Unique `<title>`, meta description, canonical, Open Graph and Twitter tags (`/assets/og.png`, 1200×630).
+- Unique `<title>`, meta description, canonical, Open Graph and Twitter tags (`/assets/og-image.png`, 1200×630).
 - Structured data: LocalBusiness on the home page, Service plus BreadcrumbList on service pages.
 - Add it to `public/sitemap.xml` and `public/llms.txt`, and update `lastmod`.
 - Check it at 375px wide (see README, Mobile requirement).

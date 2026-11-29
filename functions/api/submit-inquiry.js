@@ -198,7 +198,7 @@ function confirmationEmail(e) {
   ];
   const subject = priced ? `You’re all set, ${first}. Here’s your estimate` : `You’re all set, ${first}`;
   const card = ECARD(`
-<tr><td class="mq-pad" style="padding:28px 36px 0"><a href="${SITE}"><img src="${SITE}/assets/email-logo.png" width="120" height="34" alt="MyQuest" style="display:block;border:0"></a></td></tr>
+<tr><td class="mq-pad" style="padding:28px 36px 0"><a href="${SITE}"><img src="${SITE}/assets/email-logo-badge.png" width="120" height="37" alt="MyQuest" style="display:block;border:0"></a></td></tr>
 <tr><td class="mq-pad" style="padding:36px 36px 0;${EF}"><div class="mq-h1" style="font-size:44px;line-height:46px;font-weight:600;letter-spacing:-1.5px;color:#111111">You’re all set, <span style="${EHL}">${esc(first)}</span>.</div>
 <div style="padding-top:14px;font-size:18px;line-height:27px;color:#555555">We’ve got your enquiry for ${esc(e.suburb)}. Here’s what you asked for and what comes next.</div></td></tr>
 <tr><td class="mq-pad" style="padding:28px 36px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="background-color:#e5f4e4;border-radius:20px;padding:26px 26px 22px;${EF}">
@@ -546,7 +546,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
   const tiles = [['Estimate', esc(priceShown)], ['Suburb', esc(e.suburb)], ['Heard about us', esc(e.heard)], ['Start', esc(e.preferred_date || 'Not set yet')]];
   const shown = ['Suburb', 'Space type', 'Estimate shown', 'Preferred start', 'Heard about us'];
   const card = ECARD(`
-<tr><td class="mq-pad" style="padding:26px 36px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td><img src="${SITE}/assets/email-logo.png" width="106" height="30" alt="MyQuest" style="display:block;border:0"></td><td align="right" style="${EF};font-size:14px;color:#555555">New enquiry</td></tr></table></td></tr>
+<tr><td class="mq-pad" style="padding:26px 36px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td><img src="${SITE}/assets/email-logo-badge.png" width="110" height="34" alt="MyQuest" style="display:block;border:0"></td><td align="right" style="${EF};font-size:14px;color:#555555">New enquiry</td></tr></table></td></tr>
 <tr><td class="mq-pad" style="padding:26px 36px 0;${EF}"><span style="display:inline-block;padding:4px 12px;border-radius:999px;background-color:${colour[0]};color:${colour[1]};font-size:13px;font-weight:700">${esc(LABELS.space_type[e.space_type] || e.space_type)}</span>
 <div class="mq-h1" style="padding-top:12px;font-size:36px;line-height:40px;font-weight:600;letter-spacing:-1.2px;color:#111111">${esc(who)}</div>
 <div style="padding-top:4px;font-size:16px;color:#555555">${e.biz_name ? `${esc(e.contact_name)} · ` : ''}${esc(e.suburb)}</div></td></tr>

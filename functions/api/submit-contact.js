@@ -43,7 +43,7 @@ const EWRAP = (pre, card) => `<body style="margin:0;padding:0;background-color:#
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">${pre}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f2f2f0"><tr><td align="center" style="padding:28px 12px">${card}</td></tr></table>
 </body></html>`;
-const ELOGO = (right) => `<tr><td class="mq-pad" style="padding:28px 36px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td><a href="${SITE}"><img src="${SITE}/assets/email-logo.png" width="106" height="30" alt="MyQuest" style="display:block;border:0"></a></td><td align="right" style="${EF};font-size:14px;color:#555555">${right}</td></tr></table></td></tr>`;
+const ELOGO = (right) => `<tr><td class="mq-pad" style="padding:28px 36px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td><a href="${SITE}"><img src="${SITE}/assets/email-logo-badge.png" width="110" height="34" alt="MyQuest" style="display:block;border:0"></a></td><td align="right" style="${EF};font-size:14px;color:#555555">${right}</td></tr></table></td></tr>`;
 const EQUOTE = (label, message, green) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="background-color:${green ? '#e5f4e4' : '#f4f4f2'};border-radius:18px;padding:20px 22px;${EF}"><div style="font-size:14px;color:${green ? '#2c5a36' : '#555555'}">${label}</div><div style="padding-top:8px;font-size:16px;line-height:25px;color:#111111">“${esc(message).replace(/\n/g, '<br>')}”</div></td></tr></table>`;
 
 // The three things people ask us most, each with a link to where the full answer lives.

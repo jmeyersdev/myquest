@@ -11,7 +11,7 @@ Website for MyQuest Pty Ltd, commercial and house cleaning on the Gold Coast and
 | Path | What it is |
 |---|---|
 | `public/` | Everything the website serves. Each page is a single HTML file with its CSS and JS inline. |
-| `public/assets/` | Logos, icons, the share image (`og.png`) and the self-hosted Instrument Sans font. |
+| `public/assets/` | Logos, icons, the share image (`og-image.png`) and the self-hosted Instrument Sans font. |
 | `public/_headers`, `public/_redirects` | Security and cache headers, and redirects for retired URLs. |
 | `functions/api/submit-inquiry.js` | `POST /api/submit-inquiry`: emails the enquiry to hello@myquest.au. |
 

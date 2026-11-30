@@ -2,3 +2,10 @@
 .DS_Store
 MyQuest Assets/
 .wrangler/
+
+# Outreach contact lists stay in Google Sheets and ServiceM8, never in this public repo
+outreach/*contacts*
+outreach/*leads*
+outreach/*.xlsx
+outreach/*.numbers
+outreach/*-log*.csv

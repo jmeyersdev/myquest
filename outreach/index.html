@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>MyQuest outreach emails</title>
+<style>
+@font-face{font-family:'Instrument Sans';font-weight:400 600;src:url(../public/assets/fonts/instrument-sans.woff2) format('woff2')}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Instrument Sans',Helvetica,Arial,sans-serif;color:#111;background:#f2f2f0}
+header{padding:28px 32px 8px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header img{height:34px}
+header h1{font-size:28px;letter-spacing:-.8px;font-weight:600;margin:0}
+header p{margin:0;color:#555;flex-basis:100%;font-size:15px;max-width:820px;line-height:1.5}
+.wrap{display:grid;grid-template-columns:280px 380px 1fr;gap:20px;padding:20px 32px 60px;align-items:start}
+.panel{background:#fff;border:1.5px solid #111;border-radius:22px;padding:20px}
+.list h2,.form h2{font-size:13px;color:#555;font-weight:500;margin:16px 0 8px}
+.list h2:first-child,.form h2:first-child{margin-top:0}
+.list button{display:block;width:100%;text-align:left;border:0;background:#f4f4f2;border-radius:12px;padding:11px 14px;margin:0 0 6px;font:inherit;font-size:15px;font-weight:500;cursor:pointer;color:#111;min-height:44px}
+.list button.on{background:#111;color:#fff}
+.list small{display:block;font-weight:400;font-size:12.5px;opacity:.7;margin-top:2px}
+label{display:block;font-size:13.5px;color:#555;margin:12px 0 5px}
+input,select,textarea{width:100%;font:inherit;font-size:15px;border:1.5px solid #ccc;border-radius:12px;padding:10px 12px;background:#fff;color:#111}
+textarea{min-height:64px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#111}
+.who{background:#e5f4e4;color:#143f1d;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.45}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.btns button{font:inherit;font-size:14.5px;font-weight:600;border:1.5px solid #111;border-radius:999px;padding:12px 10px;background:#fff;color:#111;cursor:pointer;min-height:44px}
+.btns button.main{background:#111;color:#fff;grid-column:1/-1}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:14px;border:1.5px solid #111;border-radius:999px;padding:8px 14px;background:#fff;cursor:pointer;min-height:40px}
+.tabs button.on{background:#111;color:#fff}
+.subject{font-size:14px;color:#555;margin-bottom:12px}
+.subject b{color:#111}
+pre{white-space:pre-wrap;font:inherit;font-size:15px;line-height:1.55;margin:0;background:#fff;border:1.5px solid #111;border-radius:22px;padding:24px}
+.log{margin-top:16px;border:1.5px dashed #111;border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.5;background:#fff}
+.log b{display:block;font-size:15px;margin-bottom:4px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:#111;color:#fff;border-radius:18px;padding:16px 20px;max-width:520px;width:calc(100% - 32px);font-size:15px;line-height:1.45;transition:transform .25s;z-index:9}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast button{margin-top:10px;font:inherit;font-weight:600;font-size:14px;border:0;border-radius:999px;padding:9px 14px;cursor:pointer}
+@media (max-width:1100px){.wrap{grid-template-columns:1fr 1fr}.preview{grid-column:1/-1}}
+@media (max-width:720px){.wrap{grid-template-columns:1fr;padding:16px}header{padding:20px 16px 0}}
+</style>
+</head>
+<body>
+<header>
+<img src="https://myquest.au/assets/email-logo-badge.png" alt="MyQuest">
+<h1>Outreach emails</h1>
+<p>Pick who you’re writing to, fill in their details, then copy the email into Gmail. Send them one at a time, to one person at a time. After every email, log it in your outreach sheet. The reminder pops up each time, and the Copy row button gives you the line to paste. Read <b>README.md</b> in this folder before your first send.</p>
+</header>
+<div class="wrap">
+<div class="panel list" id="list"></div>
+<div class="panel form">
+<div class="who" id="who"></div>
+<label for="sender">Your name</label><input id="sender" autocomplete="name">
+<label for="first">Their first name</label><input id="first" autocomplete="off">
+<label for="business">Their business</label><input id="business" autocomplete="off">
+<label for="email">Their email (stays on this computer, used for your log row)</label><input id="email" type="email" autocomplete="off">
+<label for="suburb">Their suburb</label><input id="suburb" list="suburbs" autocomplete="off">
+<datalist id="suburbs"></datalist>
+<label for="personal">One personal line (optional, but it doubles replies)</label><textarea id="personal" placeholder="Saw your new listing on Hedges Avenue, it looks beautiful."></textarea>
+<label for="source">Where did you get their email?</label>
+<select id="source">
+<option value="spoke">We spoke and they said to email them</option>
+<option value="published">Published on their website for their role</option>
+<option value="gave">They gave it to us or contacted us first</option>
+</select>
+<label for="subj">Subject line</label><select id="subj"></select>
+<div class="btns">
+<button class="main" id="copyHtml">Copy branded email</button>
+<button id="copyText">Copy plain email</button>
+<button id="copySubj">Copy subject</button>
+<button id="copyFollow">Copy follow up</button>
+<button id="copyCall">Copy phone script</button>
+<button id="copyRow" style="grid-column:1/-1">Copy row for my outreach sheet</button>
+</div>
+<div class="log"><b>Every email gets logged.</b>Paste the row into your outreach sheet straight after sending. Anyone who replies or books goes into ServiceM8 as a client. Anyone who says no thanks goes on the do not contact tab and never gets emailed again.</div>
+</div>
+<div class="preview">
+<div class="tabs" id="tabs"><button data-v="html" class="on">Branded</button><button data-v="text">Plain</button><button data-v="follow">Follow up</button><button data-v="call">Phone script</button></div>
+<div class="subject" id="subjline"></div>
+<div id="view"></div>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const T = [{"id":"property-managers","group":"Real estate","label":"Property managers","who":"Property managers and leasing teams at real estate agencies","subjects":["Exit cleans for your {suburb} rentals","A cleaner you can hand outgoing tenants to"],"head":"A cleaner you can hand your tenants to.","body":["I’m {sender} from MyQuest, a local cleaning company on the Gold Coast and Tweed. I’m getting in touch because outgoing tenants nearly always ask their property manager the same question: “who should I get to clean?”","We do end of tenancy cleans on empty homes, cleans between tenancies, and cleans before routine inspections. Send us the agency checklist and we work to it, room by room, with a fixed price in writing before the day. We plan around the vacate date and the inspection time.","If it’s useful, I’d love to be one of the names on the list you give tenants at {business}. I’m happy to drop past with a few cards too."],"tiles":[["Works to your checklist","Kitchens, bathrooms, ovens, tracks and the details that get checked."],["Fixed price first","A written price before the day, so tenants know where they stand."],["Police checked and insured","Every cleaner personally vetted, with cover in place every visit."]],"link":["What our end of tenancy clean covers","/guides/end-of-tenancy-cleaning-gold-coast"],"ask":"Would you be happy to add us to that list?","follow":"If you have a vacate coming up in the next few weeks, send me the address and the inspection date and I’ll come back with a fixed price the same day.","call":"Hi, it’s {sender} from MyQuest, a local cleaning company. Quick one: when tenants ask you who to get for their exit clean, do you have a list you give them? I’d love to be on it. Could I email you some details?"},{"id":"sales-agents","group":"Real estate","label":"Sales agents","who":"Sales agents and their assistants","subjects":["Getting your {suburb} listings photo ready","A deep clean before the photos go up"],"head":"Clean homes photograph better.","body":["I’m {sender} from MyQuest, a local cleaning company on the Gold Coast and Tweed. A home that’s spotless on photo day and open home day simply shows better, and that’s the part we look after.","We do deep cleans before the photographer arrives, quick cleans between opens, and a final clean before settlement, all booked around your campaign dates. Glass, tracks, skirtings, ovens and bathrooms: the things buyers notice first.","If you have a listing coming up, send me the address and the photo day and I’ll come back with a fixed price."],"tiles":[["Booked around your campaign","Photo day, open homes and settlement, planned with you."],["Detail buyers notice","Glass streak free, tracks and skirtings done, bathrooms shining."],["Police checked and insured","A vetted team you can trust with keys and vendors’ homes."]],"link":["How a deep clean differs from a regular clean","/guides/regular-vs-deep-clean"],"ask":"Do you have a listing coming up I could quote for?","follow":"Even a one off clean before your next photo day is a good way to see how we work. Send me the address and the date.","call":"Hi, it’s {sender} from MyQuest, a local cleaning company. Do you ever get homes cleaned before the photos or open homes? I’d love to send you some details for your next listing."},{"id":"agency-office","group":"Real estate","label":"Agency office","who":"The real estate agency itself, for cleaning its own office and shopfront","subjects":["Keeping the {business} office client ready","After hours cleaning for your {suburb} office"],"head":"An office clients walk into every day.","body":["I’m {sender} from MyQuest, a local cleaning company on the Gold Coast and Tweed. Agency offices get more foot traffic than most, and the front window, reception and meeting rooms are the first thing vendors and buyers see.","We do standing cleans daily, weekly or fortnightly, after hours so your team walks into a clean office. Front glass, meeting rooms, kitchen and bathrooms, done properly every visit, not just the first.","If you’d like a price, I can pop in for ten minutes at a time that suits and send a written quote, usually the same day."],"tiles":[["After hours","Scheduled around your hours, so cleaning never gets in the way."],["Front glass and reception","The parts clients see first, kept presentation ready."],["One point of contact","You deal directly with the person responsible for your area."]],"link":["What every office clean covers","/office-cleaning"],"ask":"Would a quick walkthrough this week suit?","follow":"Happy to work around whatever you have now, even if it’s just a monthly deep clean or covering a gap.","call":"Hi, it’s {sender} from MyQuest, a local cleaning company. Who looks after the cleaning for your office? I’d love to send them some details."},{"id":"holiday-rentals","group":"Real estate","label":"Holiday rental managers","who":"Holiday letting agencies, short stay managers and Airbnb co hosts","subjects":["Changeover cleans for your {suburb} properties","Help with guest changeovers"],"head":"Ready for the next guest, every time.","body":["I’m {sender} from MyQuest, a local cleaning company on the Gold Coast and Tweed. Changeovers live or die on the window between check out and check in, and that’s what we plan every clean around.","Kitchen, bathrooms, bedrooms and floors are cleaned and checked so the next guest arrives to a ready property. Send us your booking calendar and the times that matter, and we’ll tell you honestly what’s realistic for each property before we quote.","If you need linen changed or guest supplies restocked, tell me what you need and I’ll confirm what we can include."],"tiles":[["Planned around your calendar","Check out and check in times built into every booking."],["Access handled securely","Lockboxes and door codes agreed in writing and recorded."],["Fixed price per changeover","Agreed up front for each property."]],"link":["What a changeover clean covers","/guides/holiday-rental-changeover-cleaning"],"ask":"Could I quote for one or two of your properties to start?","follow":"Starting with one property over a busy weekend is a low risk way to see how we work.","call":"Hi, it’s {sender} from MyQuest, a local cleaning company. Do you use outside cleaners for your changeovers? I’d love to send you some details."},{"id":"offices","group":"Commercial","label":"Offices","who":"Accountants, law firms, brokers, agencies, coworking spaces and other offices","subjects":["Office cleaning for {business}","After hours cleaning for your {suburb} office"],"head":"Walk into a clean office every morning.","body":["I’m {sender} from MyQuest, a local cleaning company on the Gold Coast and Tweed. We look after offices with standing cleans, daily, weekly or fortnightly, scheduled after hours so your team arrives to a space that’s genuinely cared for.","Desks and touchpoints, kitchen, bathrooms, meeting rooms and floors, done properly every visit, not just the first. The same cleaners each visit where possible, and one person to call if anything needs attention.","If you’d like a price, I can pop in for ten minutes at a time that suits and send a written quote, usually the same day."],"tiles":[["Scheduled around you","Before opening, after close or on weekends."],["Same faces each visit","Where possible, the same vetted cleaners every time."],["Fixed written quote","Agreed up front, with no surprise charges."]],"link":["How often should an office be cleaned?","/guides/how-often-should-an-office-be-cleaned"],"ask":"Would a quick walkthrough this week or next suit?","follow":"If you already have a cleaner and you’re happy, that’s great. If anything has been slipping, I’d love the chance to quote.","call":"Hi, it’s {sender} from MyQuest, a local cleaning company. Who looks after the office cleaning there? I’d love to send them some details."},{"id":"medical","group":"Commercial","label":"Medical, dental and allied health","who":"GP clinics, dental practices, physios, chiros, psychologists and specialist rooms","subjects":["Clinic cleaning for {business}","After hours cleaning for your {suburb} practice"],"head":"Clinical spaces, cleaned to standard.","body":["I’m {sender} from MyQuest, a local cleaning company on the Gold Coast and Tweed. We clean GP clinics, dental practices and allied health rooms, after hours so your patients never see us.","Treatment rooms, waiting areas, reception and bathrooms, cleaned with hospital grade, TGA listed disinfectants and colour coded cloths and mops for each zone, so nothing crosses over.","If you’d like a price, I can walk through the practice at a time that suits and send a written quote, usually the same day."],"tiles":[["Infection control focus","Colour coded equipment and hospital grade products."],["After hours","Scheduled around your session times."],["Police checked and insured","Every cleaner personally vetted before joining."]],"link":["What medical centre cleaning covers","/medical-centre-cleaning"],"ask":"Who would be the best person to talk to about this?","follow":"If your current arrangement is working, no worries at all. If it isn’t, I’d love the chance to quote.","call":"Hi, it’s {sender} from MyQuest, a local cleaning company. Who looks after the cleaning for the practice? Is the practice manager the best person to email?"},{"id":"retail","group":"Commercial","label":"Retail and showrooms","who":"Boutiques, homewares, furniture and car showrooms, salons and studios","subjects":["Keeping {business} presentation ready","Shopfront and showroom cleaning in {suburb}"],"head":"Ready before your first customer.","body":["I’m {sender} from MyQuest, a local cleaning company on the Gold Coast and Tweed. We clean shops and showrooms around trading hours, so your space is ready when customers walk in.","Floors done properly under fixtures and along edges, shopfront and display glass streak free, counters and displays wiped and reset, fitting rooms and bathrooms looked after.","If you’d like a price, I can pop in at a quiet time and send a written quote, usually the same day."],"tiles":[["Around trading hours","Before opening or after close, never in the way."],["Glass and floors","The two things customers notice most."],["Fixed written quote","Agreed up front, with no surprise charges."]],"link":["What every retail clean covers","/retail-cleaning"],"ask":"Would a quick visit before opening one day suit?","follow":"Even a one off deep clean before a busy weekend or a launch is a good way to see how we work.","call":"Hi, it’s {sender} from MyQuest, a local cleaning company. Who looks after the cleaning for the store? I’d love to send them some details."},{"id":"gyms","group":"Commercial","label":"Gyms and studios","who":"Gyms, functional fitness boxes, yoga, pilates and dance studios, swim schools","subjects":["After hours cleaning for {business}","Fresh for every first class"],"head":"Fresh for every first class.","body":["I’m {sender} from MyQuest, a local cleaning company on the Gold Coast and Tweed. We clean gyms and studios after hours, so members walk into a fresh space for the first class of the day.","Benches, mats and equipment handles wiped and disinfected, rigs and racks within safe reach, change rooms and showers cleaned with drains cleared, and every touch point done each visit.","If you’d like a price, I can drop by between classes and send a written quote, usually the same day."],"tiles":[["After hours","Between your last class and your first."],["Equipment and touch points","The handles, screens and mats members actually touch."],["Change rooms done properly","Showers, drains and supplies looked after."]],"link":["Gym and studio cleaning: what’s covered and how often","/guides/gym-and-studio-cleaning"],"ask":"Could I drop by between classes this week?","follow":"Happy to start with a one off deep clean so you can see the standard before committing to anything.","call":"Hi, it’s {sender} from MyQuest, a local cleaning company. Who looks after the cleaning at the gym? I’d love to send them some details."},{"id":"builders","group":"Commercial","label":"Builders and renovators","who":"Residential builders, renovators, developers and display home managers","subjects":["Handover cleans for your {suburb} builds","Builder’s cleans, staged or at handover"],"head":"Handover ready, before your client walks in.","body":["I’m {sender} from MyQuest, a local cleaning company on the Gold Coast and Tweed. We do builder’s cleans for new builds and renovations, at one stage or across rough, lock up and handover.","Debris removed, fine dust taken off floors, walls, vents and skirtings with HEPA vacuums, paint splashes, adhesive and grout haze dealt with, glass and protective films done, floors finished. We book around your trades and your handover date.","If you have a job coming up, send me the address, size and handover date and I’ll come back with a fixed price."],"tiles":[["Staged or one visit","Rough, lock up and handover cleans to suit the build."],["Detail at handover","Glass, films, grout haze and construction marks removed."],["Fixed price first","A written quote before we start."]],"link":["Builder’s clean checklist before handover","/guides/builders-clean-checklist"],"ask":"Do you have a handover coming up I could quote for?","follow":"If you have a regular cleaner for handovers, a backup for busy months never hurts. Happy to be that.","call":"Hi, it’s {sender} from MyQuest, a local cleaning company. Who books your handover cleans? I’d love to send them some details."},{"id":"support-coordinators","group":"NDIS and DVA","label":"NDIS support coordinators","who":"Support coordinators, plan managers and local area coordinators","subjects":["Home cleaning for your participants in {suburb}","A reliable cleaner for your participants"],"head":"A familiar face at the door.","body":["I’m {sender} from MyQuest, a local cleaning company on the Gold Coast and Tweed. We do regular and deep home cleaning for NDIS participants, and we know how much a reliable, consistent cleaner matters.","Referring is simple: send us the participant’s first name, suburb and the help they need. We call them, or whoever they’d like us to speak to, agree the hours and price before the first clean, and send itemised invoices showing the support item, dates and hours.","Where possible, it’s the same cleaner every visit, and we keep you in the loop as much as you need."],"tiles":[["Same cleaner where possible","A familiar face, with notice if that ever changes."],["Itemised invoices","Support item, dates and hours on every invoice."],["Police checked and insured","Every cleaner personally vetted before joining."]],"link":["How to refer a participant","/guides/ndis-cleaning-referral-guide"],"ask":"Do you have anyone on your caseload looking for a cleaner right now?","follow":"Happy to send a few printed flyers for your office too, if that helps.","call":"Hi, it’s {sender} from MyQuest, a local cleaning company. Do you ever need home cleaners for participants on the Gold Coast or Tweed? Could I email you how referrals work?"},{"id":"rsl","group":"NDIS and DVA","label":"RSL sub branches","who":"RSL sub branch welfare officers, wellbeing teams and pension and compensation advocates","subjects":["Home cleaning for veterans in {suburb}","Patient, reliable home cleaning for your members"],"head":"Home cleaning, done with care.","body":["I’m {sender} from MyQuest, a local cleaning company on the Gold Coast and Tweed. We clean for veterans, war widows and widowers, and their families, and I wanted to introduce us in case it helps any of your members.","We’re patient, we never rush, and where possible it’s the same cleaner every visit. Everything is agreed with the veteran or their family before the first clean, and invoices are itemised with the details they need for their records or a claim. From 1 July 2026, veterans with conditions accepted under the VEA can also claim Household Services compensation from DVA, so more of your members may be looking for help at home.","If it would be useful, I’d be glad to drop off some flyers or come along to a members’ morning to say hello."],"tiles":[["Patient and respectful","Your home, your routine, your say."],["Same cleaner where possible","A familiar face at the door."],["Police checked and insured","Every cleaner personally vetted before joining."]],"link":["NDIS and DVA cleaning","/ndis-dva-cleaning"],"ask":"Would some flyers for your noticeboard be helpful?","follow":"There’s no pressure at all. If a member ever asks about help at home, we’d be grateful to be a name you can pass on.","call":"Hi, it’s {sender} from MyQuest, a local cleaning company. We clean for veterans and their families, and I wondered if your welfare team ever gets asked about help at home? Could I email or drop in some details?"},{"id":"ots","group":"NDIS and DVA","label":"OTs and community allied health","who":"Occupational therapists and community allied health practices working with older clients and veterans","subjects":["A cleaner your clients can rely on","Home cleaning for your clients in {suburb}"],"head":"Someone you can recommend with confidence.","body":["I’m {sender} from MyQuest, a local cleaning company on the Gold Coast and Tweed. When you’re assessing someone at home, the question of who can help keep the place clean and safe often comes up, and I’d love to be a name you can confidently pass on.","We work with NDIS participants, veterans and DVA clients, and older people living at home. Everything is agreed with the client before the first clean, we work at their pace, and where possible it’s the same cleaner every visit. Invoices are itemised for their records or funding.","If it helps, I can send some printed flyers for your rooms."],"tiles":[["Patient and respectful","We explain what we’re doing and never rush."],["Same cleaner where possible","A familiar face at the door."],["Itemised invoices","The details clients need for records or funding."]],"link":["NDIS and DVA cleaning","/ndis-dva-cleaning"],"ask":"Would some flyers for your waiting room be useful?","follow":"If a client ever needs a hand at home, we’d be grateful to be the name you mention.","call":"Hi, it’s {sender} from MyQuest, a local cleaning company. Do your clients ever ask you who could help with cleaning at home? Could I send some details for your team?"},{"id":"home-care","group":"NDIS and DVA","label":"Home care and aged care providers","who":"Home care and aged care providers that arrange cleaning for their clients","subjects":["Domestic assistance support in {suburb}","Extra cleaning capacity on the Gold Coast and Tweed"],"head":"Extra hands when your clients need them.","body":["I’m {sender} from MyQuest, a local cleaning company on the Gold Coast and Tweed. If you arrange cleaning for clients through other providers, or you have more requests than your team can cover, I’d love to help.","We do regular and deep home cleaning with police checked, insured cleaners, the same cleaner each visit where possible, and clear, itemised invoices. We agree the hours and scope before the first clean and keep your coordinators in the loop.","If it would be useful, I’m happy to meet whoever looks after your brokered services."],"tiles":[["Police checked and insured","Every cleaner personally vetted before joining."],["Consistent visits","The same cleaner where possible, with notice of any change."],["Clear invoices","Itemised, with the details you need."]],"link":["How we clean homes","/house-cleaning"],"ask":"Who looks after brokered or subcontracted services there?","follow":"Happy to start small, even one or two clients, so you can see how we work.","call":"Hi, it’s {sender} from MyQuest, a local cleaning company. Do you ever broker out domestic assistance for clients on the Gold Coast or Tweed? Who would be the best person to email?"}];
+const SUBURBS = ["Ashmore","Banora Point","Benowa","Bilambil","Broadbeach","Burleigh Heads","Burleigh Waters","Cabarita Beach","Carrara","Casuarina","Coolangatta","Currumbin","Duranbah","Fingal Head","Helensvale","Kingscliff","Labrador","Main Beach","Mermaid Beach","Miami","Mudgeeraba","Murwillumbah","Nerang","Palm Beach","Paradise Point","Pottsville","Robina","Runaway Bay","Southport","Surfers Paradise","Terranora","Tugun","Tweed Heads","Varsity Lakes"];
+const SITE = 'https://myquest.au';
+const EF = "font-family:'Instrument Sans',Helvetica,Arial,sans-serif";
+const $ = (id) => document.getElementById(id);
+let cur = T[0], view = 'html';
+const store = { get(k) { try { return localStorage.getItem(k) || '' } catch (e) { return '' } }, set(k, v) { try { localStorage.setItem(k, v) } catch (e) {} } };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+function vals() {
+  return { first: $('first').value.trim(), business: $('business').value.trim(), suburb: $('suburb').value.trim(), sender: $('sender').value.trim(), personal: $('personal').value.trim(), email: $('email').value.trim(), source: $('source').value };
+}
+function fill(s, v) {
+  return s.replace(/\{(\w+)\}/g, (m, k) => {
+    if (k === 'business') return v.business || 'your business';
+    if (k === 'suburb') return v.suburb || 'Gold Coast';
+    if (k === 'sender') return v.sender || '[your name]';
+    return v[k] || '';
+  });
+}
+function optout(v) {
+  const who = v.business || 'your business';
+  if (v.source === 'spoke') return 'You’re getting this because we spoke and you said to send some details through. If you’d rather not hear from us again, just reply “no thanks” and we won’t email you again.';
+  if (v.source === 'gave') return 'You’re getting this because you shared your email with us. If you’d rather not hear from us again, just reply “no thanks” and we won’t email you again.';
+  return 'You’re getting this because your work email is published on ' + who + '’s website and this seemed relevant to your role. If you’d rather not hear from us, just reply “no thanks” and we won’t email you again.';
+}
+function subject(v) { return fill(cur.subjects[+$('subj').value || 0], v) }
+function greet(v) { return v.first ? 'Hi ' + v.first + ',' : 'Hi there,' }
+function htmlEmail(v) {
+  const p = (t, extra) => '<p style="margin:0 0 14px;' + EF + ';font-size:16px;line-height:25px;color:#222222' + (extra || '') + '">' + t + '</p>';
+  const tiles = cur.tiles.map(([a, b]) => '<tr><td style="padding:0 0 8px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="background-color:#f4f4f2;border-radius:14px;padding:14px 16px;' + EF + '"><div style="font-size:16px;font-weight:600;color:#111111">' + esc(a) + '</div><div style="padding-top:4px;font-size:14px;line-height:20px;color:#555555">' + esc(b) + '</div></td></tr></table></td></tr>').join('');
+  return '<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;border-collapse:separate;border:1.5px solid #111111;border-radius:24px;background-color:#ffffff;color:#111111;' + EF + '">'
+    + '<tr><td style="padding:28px 32px 0"><a href="' + SITE + '"><img src="' + SITE + '/assets/email-logo-badge.png" width="120" height="37" alt="MyQuest" style="display:block;border:0"></a></td></tr>'
+    + '<tr><td style="padding:28px 32px 0;' + EF + '"><div style="font-size:34px;line-height:38px;font-weight:600;letter-spacing:-1.2px;color:#111111">' + esc(cur.head) + '</div></td></tr>'
+    + '<tr><td style="padding:22px 32px 0">' + p(esc(greet(v))) + (v.personal ? p(esc(v.personal)) : '') + cur.body.map((b) => p(esc(fill(b, v)))).join('') + '</td></tr>'
+    + '<tr><td style="padding:6px 32px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">' + tiles + '</table></td></tr>'
+    + '<tr><td style="padding:14px 32px 0"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td align="center" style="background-color:#111111;border:1.5px solid #111111;border-radius:999px"><a href="' + SITE + cur.link[1] + '" style="display:block;padding:13px 24px;color:#ffffff;text-decoration:none;' + EF + ';font-size:15px;font-weight:600">' + esc(cur.link[0]) + ' &rarr;</a></td></tr></table></td></tr>'
+    + '<tr><td style="padding:22px 32px 0">' + p('<b style="color:#111111">' + esc(fill(cur.ask, v)) + '</b> Just reply to this email, or call me on <a href="tel:+61413154932" style="color:#111111;font-weight:600">0413 154 932</a>.') + '</td></tr>'
+    + '<tr><td style="padding:10px 32px 0;' + EF + '"><div style="font-size:16px;line-height:24px;color:#222222">Kind regards,</div><div style="font-size:24px;line-height:30px;font-weight:600;letter-spacing:-0.5px;color:#111111;padding-top:2px">' + esc(v.sender || '[your name]') + '</div>'
+    + '<div style="padding-top:10px;font-size:14px;line-height:23px;color:#555555">MyQuest &nbsp;·&nbsp; <a href="tel:+61413154932" style="color:#111111;font-weight:600;text-decoration:none">0413 154 932</a> &nbsp;·&nbsp; <a href="mailto:hello@myquest.au" style="color:#111111;font-weight:600;text-decoration:none">hello@myquest.au</a> &nbsp;·&nbsp; <a href="' + SITE + '" style="color:#111111;font-weight:600;text-decoration:none">myquest.au</a><br>Gold Coast and Northern Rivers<br>MyQuest Pty Ltd &nbsp;·&nbsp; ABN 65 693 175 405</div></td></tr>'
+    + '<tr><td style="padding:22px 32px 28px;' + EF + ';font-size:12.5px;line-height:19px;color:#999999">' + esc(optout(v)) + ' <a href="' + SITE + '/guides" style="color:#999999">Our cleaning guides</a></td></tr>'
+    + '</table>';
+}
+function sig(v) { return 'Kind regards,\n' + (v.sender || '[your name]') + '\nMyQuest | 0413 154 932 | hello@myquest.au | myquest.au\nMyQuest Pty Ltd, ABN 65 693 175 405' }
+function textEmail(v) {
+  return [greet(v), v.personal, ...cur.body.map((b) => fill(b, v)), fill(cur.ask, v) + ' Just reply to this email, or call me on 0413 154 932.', cur.link[0] + ': ' + SITE + cur.link[1], sig(v), optout(v)].filter(Boolean).join('\n\n');
+}
+function followEmail(v) {
+  const who = v.business ? ' at ' + v.business : '';
+  return ['Subject: Re: ' + subject(v), greet(v), 'Just bumping this up in case it got buried in a busy week. ' + fill(cur.follow, v), 'If someone else looks after this' + who + ', I’d be grateful if you could point me their way.', 'Our guides are here if they’re useful: ' + SITE + '/guides', sig(v), 'If you’d rather not hear from us, just reply “no thanks” and we won’t email you again.'].join('\n\n');
+}
+function callScript(v) {
+  return [fill(cur.call, v), 'If yes: “Great, what’s the best email for you?” Write it down, and note in your sheet that they said yes and when. Then send the email the same day and choose “We spoke and they said to email them”.', 'If no: “No worries at all, thanks for your time.” Add them to the do not contact tab.', 'If they ask the price: “It depends on the size and how often, so I’ll send a fixed written quote once I know a bit more. Most quotes go out the same day.”'].join('\n\n');
+}
+function row(v) {
+  const d = new Date(), f = new Date(Date.now() + 6 * 864e5), iso = (x) => x.getFullYear() + '/' + String(x.getMonth() + 1).padStart(2, '0') + '/' + String(x.getDate()).padStart(2, '0');
+  const src = { spoke: 'Spoke first, said to email', published: 'Published work email', gave: 'They gave it to us' }[v.source];
+  return [iso(d), v.business, v.first, v.email, cur.label, v.suburb, src, v.sender, 'Sent', iso(f), ''].join('\t');
+}
+function render() {
+  const v = vals();
+  $('who').innerHTML = '<b>' + esc(cur.label) + '</b><br>' + esc(cur.who);
+  $('subjline').innerHTML = view === 'follow' || view === 'call' ? '' : 'Subject: <b>' + esc(subject(v)) + '</b>';
+  if (view === 'html') $('view').innerHTML = '<div id="mail">' + htmlEmail(v) + '</div>';
+  else $('view').innerHTML = '<pre>' + esc(view === 'text' ? textEmail(v) : view === 'follow' ? followEmail(v) : callScript(v)) + '</pre>';
+}
+function fillSubj() {
+  const k = $('subj').value || 0, v = vals();
+  $('subj').innerHTML = cur.subjects.map((s, i) => '<option value="' + i + '">' + esc(fill(s, v)) + '</option>').join('');
+  $('subj').value = cur.subjects[k] ? k : 0;
+}
+function list() {
+  let g = '', h = '';
+  T.forEach((t, i) => {
+    if (t.group !== g) { g = t.group; h += '<h2>' + esc(g) + '</h2>' }
+    h += '<button data-i="' + i + '" class="' + (t === cur ? 'on' : '') + '">' + esc(t.label) + '</button>';
+  });
+  $('list').innerHTML = h;
+  fillSubj();
+}
+function toast(msg, rowBtn) {
+  const el = $('toast');
+  el.innerHTML = esc(msg) + (rowBtn ? '<br><button id="toastRow">Copy row for my outreach sheet</button>' : '');
+  el.classList.add('show');
+  if (rowBtn) $('toastRow').onclick = () => { copyText(row(vals())); toast('Row copied. Paste it into your outreach sheet now.') };
+  clearTimeout(el.t); el.t = setTimeout(() => el.classList.remove('show'), rowBtn ? 9000 : 3500);
+}
+function copyText(t) {
+  const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select();
+  document.execCommand('copy'); ta.remove();
+}
+function copyRich(html) {
+  const box = document.createElement('div'); box.innerHTML = html; box.style.position = 'fixed'; box.style.left = '-9999px'; document.body.appendChild(box);
+  const r = document.createRange(); r.selectNodeContents(box); const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+  document.execCommand('copy'); s.removeAllRanges(); box.remove();
+}
+function ready(v) {
+  if (!v.sender) { toast('Add your name first, so the email is signed properly.'); $('sender').focus(); return false }
+  return true;
+}
+const after = (v) => 'Copied. Once you’ve sent it, log ' + (v.business || 'them') + ' in your outreach sheet.';
+$('copyHtml').onclick = () => { const v = vals(); if (!ready(v)) return; copyRich(htmlEmail(v)); toast(after(v), true) };
+$('copyText').onclick = () => { const v = vals(); if (!ready(v)) return; copyText(textEmail(v)); toast(after(v), true) };
+$('copySubj').onclick = () => { copyText(subject(vals())); toast('Subject copied.') };
+$('copyFollow').onclick = () => { const v = vals(); if (!ready(v)) return; copyText(followEmail(v)); toast('Follow up copied. Mark it as followed up in your sheet once sent.') };
+$('copyCall').onclick = () => { copyText(callScript(vals())); toast('Phone script copied.') };
+$('copyRow').onclick = () => { copyText(row(vals())); toast('Row copied. Paste it into your outreach sheet now.') };
+$('list').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; cur = T[+b.dataset.i]; $('subj').value = 0; list(); render() };
+$('tabs').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; view = b.dataset.v; [...$('tabs').children].forEach((x) => x.classList.toggle('on', x === b)); render() };
+['first', 'business', 'suburb', 'personal', 'email', 'source', 'subj'].forEach((id) => $(id).addEventListener('input', () => { if (id !== 'subj') fillSubj(); render() }));
+$('sender').addEventListener('input', () => { store.set('mqSender', $('sender').value); render() });
+$('sender').value = store.get('mqSender');
+$('suburbs').innerHTML = SUBURBS.map((s) => '<option value="' + esc(s) + '">').join('');
+list(); render();
+</script>
+</body>
+</html>

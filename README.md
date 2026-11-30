@@ -14,6 +14,7 @@ Website for MyQuest Pty Ltd, commercial and house cleaning on the Gold Coast and
 | `public/assets/` | Logos, icons, the share image (`og-image.png`) and the self-hosted Instrument Sans font. |
 | `public/_headers`, `public/_redirects` | Security and cache headers, and redirects for retired URLs. |
 | `functions/api/submit-inquiry.js` | `POST /api/submit-inquiry`: emails the enquiry to hello@myquest.au. |
+| `outreach/` | Private outreach pack: email templates in the MyQuest style, target list, DVA letter and flyer. Start with `outreach/README.md`. Never put contact lists here. |
 
 Cloudflare Pages publishes only `public/` (build output directory `public`) plus `functions/`. Nothing outside `public/` is readable on the live site, so never put docs, notes or secrets in there.
 
